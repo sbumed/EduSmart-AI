@@ -62,7 +62,7 @@ const Sidebar: React.FC<SidebarProps> = ({
     },
     { 
       id: 'tutor-info', 
-      label: 'ข้อมูล & AI Tutor', 
+      label: 'AI Tutor & Info', 
       icon: <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" /></svg>
     },
     { 
@@ -86,19 +86,19 @@ const Sidebar: React.FC<SidebarProps> = ({
       <aside 
         className={`fixed top-0 left-0 z-50 h-full w-72 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 transform transition-transform duration-300 ease-in-out lg:translate-x-0 shadow-xl lg:shadow-none ${
           isOpen ? 'translate-x-0' : '-translate-x-full'
-        } flex flex-col`}
+        } flex flex-col font-sans`}
       >
-          {/* Logo Section - Professional & Minimal */}
+          {/* Logo Section */}
           <div className="h-16 flex items-center px-6 border-b border-slate-100 dark:border-slate-800 shrink-0">
             <div className="flex items-center gap-3 cursor-pointer group" onClick={() => setActiveTool('dashboard')}>
-              <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-indigo-600 to-blue-600 text-white flex items-center justify-center font-bold text-sm shadow-md group-hover:shadow-indigo-500/20 transition-all">
+              <div className="w-9 h-9 rounded-lg bg-blue-600 text-white flex items-center justify-center font-bold text-sm shadow-md transition-transform group-hover:scale-105">
                  <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19.428 15.428a2 2 0 00-1.022-.547l-2.384-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
                  </svg>
               </div>
               <div className="flex flex-col">
                 <h1 className="font-bold text-lg text-slate-800 dark:text-white tracking-tight leading-none">EduSmart AI</h1>
-                <span className="text-[10px] text-slate-400 font-medium uppercase tracking-wide mt-1">Teacher Edition</span>
+                <span className="text-[10px] text-slate-400 font-medium uppercase tracking-wide mt-1">Admin Dashboard</span>
               </div>
             </div>
             <button onClick={onClose} className="ml-auto lg:hidden text-slate-400 hover:text-slate-600">
@@ -118,25 +118,22 @@ const Sidebar: React.FC<SidebarProps> = ({
                   setActiveTool(item.id);
                   if (window.innerWidth < 1024) onClose();
                 }}
-                className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all duration-200 group ${
+                className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-all duration-200 group ${
                   activeTool === item.id
-                    ? 'bg-indigo-50 dark:bg-indigo-900/20 text-indigo-600 dark:text-indigo-300 border border-indigo-100 dark:border-indigo-800/50 shadow-sm'
-                    : 'text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-200'
+                    ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 border-l-4 border-blue-600 dark:border-blue-400'
+                    : 'text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-200 border-l-4 border-transparent'
                 }`}
               >
-                <span className={`transition-colors ${activeTool === item.id ? 'text-indigo-600 dark:text-indigo-300' : 'text-slate-400 group-hover:text-slate-600 dark:group-hover:text-slate-300'}`}>
+                <span className={`transition-colors ${activeTool === item.id ? 'text-blue-600 dark:text-blue-300' : 'text-slate-400 group-hover:text-slate-600 dark:group-hover:text-slate-300'}`}>
                    {item.icon}
                 </span>
                 <span>{item.label}</span>
-                {activeTool === item.id && (
-                   <div className="ml-auto w-1.5 h-1.5 rounded-full bg-indigo-500"></div>
-                )}
               </button>
             ))}
           </div>
 
           {/* Bottom Section: User & Settings */}
-          <div className="p-4 border-t border-slate-100 dark:border-slate-800/50 bg-slate-50/50 dark:bg-slate-900/30">
+          <div className="p-4 border-t border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/30">
             <div className="flex items-center justify-between mb-4 px-2">
                <div className="flex items-center gap-2 text-slate-500 dark:text-slate-400">
                   <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -147,7 +144,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                <button
                   onClick={toggleDarkMode}
                   className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors focus:outline-none ${
-                    isDarkMode ? 'bg-indigo-600' : 'bg-slate-300'
+                    isDarkMode ? 'bg-blue-600' : 'bg-slate-300'
                   }`}
                 >
                   <span
@@ -162,15 +159,15 @@ const Sidebar: React.FC<SidebarProps> = ({
               <div className="grid grid-cols-2 gap-2 pt-2 border-t border-slate-200/50 dark:border-slate-700/50">
                  <button 
                     onClick={onEditProfile}
-                    className="flex items-center justify-center gap-2 px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors"
+                    className="flex items-center justify-center gap-2 px-3 py-2 rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors"
                  >
                     โปรไฟล์
                  </button>
                  <button 
                     onClick={onLogout}
-                    className="flex items-center justify-center gap-2 px-3 py-2 rounded-lg border border-red-100 dark:border-red-900/30 bg-red-50 dark:bg-red-900/10 text-xs font-bold text-red-600 dark:text-red-400 hover:bg-red-100 dark:hover:bg-red-900/30 transition-colors"
+                    className="flex items-center justify-center gap-2 px-3 py-2 rounded-md border border-red-100 dark:border-red-900/30 bg-red-50 dark:bg-red-900/10 text-xs font-bold text-red-600 dark:text-red-400 hover:bg-red-100 dark:hover:bg-red-900/30 transition-colors"
                  >
-                    ออกจากระบบ
+                    ออกระบบ
                  </button>
               </div>
             )}
