@@ -1,0 +1,7 @@
+{
+  "name": "EduSmart AI วรเดช",
+  "description": "An all-in-one AI toolkit for educators, designed to streamline lesson planning, create engaging quizzes, and generate custom classroom visuals using the power of the Gemini API.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
